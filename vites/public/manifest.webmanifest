@@ -1,0 +1,9 @@
+{
+  "name": "Vites · Eğitim Yolculuğu",
+  "short_name": "Vites",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7ed",
+  "theme_color": "#ef4444",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
