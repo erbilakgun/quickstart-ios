@@ -24,7 +24,15 @@
 
 Ekran görüntüleri: [ders sayfası](docs/3-subject.png) · [denemeler](docs/4-exams.png) · [gece teması](docs/6-dark.png) · [aile paneli](docs/7-parent.png) · [mobil](docs/8-mobile.png)
 
-## Çalıştırma
+## Yerel web sayfası olarak kullanma (kurulum gerektirmez)
+
+**`Vites.html`** dosyasını bilgisayarınıza indirip çift tıklayın; tarayıcıda (Chrome, Edge, Safari, Firefox) açılır. Sunucu, internet veya kurulum gerekmez.
+
+- Veriler o bilgisayarın o tarayıcısında saklanır. Dosyayı hep **aynı klasörden ve aynı tarayıcıyla** açın; dosyanın yerini değiştirirseniz tarayıcı onu farklı bir site sayabilir ve kayıtlar görünmeyebilir.
+- Düzenli olarak **Ayarlar → Yedeği indir** ile yedek alın. Başka bilgisayara geçerken orada **Yedekten yükle** kullanın.
+- Kodda değişiklik yaptıktan sonra dosyayı yeniden üretmek için: `npm run build:local`
+
+## Geliştirici olarak çalıştırma
 
 ```bash
 cd vites
