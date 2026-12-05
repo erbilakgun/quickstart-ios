@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { Child, Grade } from '../types';
-import { useStore, subjectKey } from '../store';
-import { baseTopics, subjectsFor } from '../data/curriculum';
+import { useStore, childSubjects, topicsOf } from '../store';
 import { MOODS } from '../data/emojis';
 import { today } from '../utils';
 import { EmojiPicker } from './ui';
@@ -9,7 +8,7 @@ import { EmojiPicker } from './ui';
 export function LogForm({ child, grade, subjectId, onDone }: { child: Child; grade?: Grade; subjectId?: string; onDone: () => void }) {
   const { data, addLog } = useStore();
   const g = grade ?? child.grade;
-  const subjects = subjectsFor(g);
+  const subjects = childSubjects(data, child.id, g);
   const [subj, setSubj] = useState(subjectId ?? subjects[0]?.id);
   const [date, setDate] = useState(today());
   const [minutes, setMinutes] = useState(30);
@@ -18,7 +17,7 @@ export function LogForm({ child, grade, subjectId, onDone }: { child: Child; gra
   const [mood, setMood] = useState('😊');
   const [stickers, setStickers] = useState<string[]>([]);
   const [showPicker, setShowPicker] = useState(false);
-  const topics = [...baseTopics(g, subj), ...(data.customTopics[subjectKey(child.id, g, subj)] ?? [])];
+  const topics = topicsOf(data, child.id, g, subj);
 
   return (
     <form

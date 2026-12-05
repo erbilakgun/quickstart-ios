@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { useStore, subjectKey } from '../store';
+import { useStore, subjectKey, childSubjects, subjectOf, topicsOf } from '../store';
 import { themeOf, THEMES } from '../data/themes';
 import { themeStyle } from '../components/Layout';
 import { Bars, Empty, Progress } from '../components/ui';
-import { SUBJECTS, baseTopics, subjectsFor, templateOf } from '../data/curriculum';
+import { templateOf } from '../data/curriculum';
 import { addDays, dayName, fmtDate, fmtMin, gearFor, minutesBetween, streak, today, totalNet } from '../utils';
 
 // Aile paneli: ebeveynler tüm çocukların gelişimini tek ekranda izler.
@@ -28,7 +28,7 @@ export function Parent() {
           const logs = data.logs.filter((l) => l.childId === c.id);
           const week = minutesBetween(logs, addDays(t, -6), t);
           const lastWeek = minutesBetween(logs, addDays(t, -13), addDays(t, -7));
-          const subj = subjectsFor(c.grade);
+          const subj = childSubjects(data, c.id, c.grade);
           const perSubject = subj.map((s) => ({
             label: s.emoji,
             value: logs.filter((l) => l.grade === c.grade && l.subjectId === s.id && l.date >= addDays(t, -29)).reduce((a, l) => a + l.minutes, 0),
@@ -37,7 +37,7 @@ export function Parent() {
           let all = 0, done = 0;
           subj.forEach((s) => {
             const key = subjectKey(c.id, c.grade, s.id);
-            const tops = [...baseTopics(c.grade, s.id), ...(data.customTopics[key] ?? [])];
+            const tops = topicsOf(data, c.id, c.grade, s.id);
             all += tops.length;
             done += tops.filter((tp) => data.topicStatus[key]?.[tp] === 'done').length;
           });
@@ -80,7 +80,7 @@ export function Parent() {
               )}
               {logs.length > 0 && (() => {
                 const l = [...logs].sort((a, b) => b.date.localeCompare(a.date))[0];
-                return <p className="muted small">📝 Son çalışma: {fmtDate(l.date)} · {SUBJECTS[l.subjectId]?.emoji} {SUBJECTS[l.subjectId]?.name} · {l.minutes} dk</p>;
+                return <p className="muted small">📝 Son çalışma: {fmtDate(l.date)} · {subjectOf(data, l.subjectId)?.emoji} {subjectOf(data, l.subjectId)?.name} · {l.minutes} dk</p>;
               })()}
             </div>
           );

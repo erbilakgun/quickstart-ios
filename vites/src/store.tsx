@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { AppData, Child, DevNote, Exam, Grade, InterestEval, SchoolGrade, StudyLog, TopicStatus } from './types';
+import { SUBJECTS, baseTopics, subjectsFor, type Subject } from './data/curriculum';
+import type { AppData, Child, CustomSubject, DevNote, Exam, Grade, InterestEval, SchoolGrade, StudyLog, TopicStatus } from './types';
 
 // ---- Depolama katmanı -------------------------------------------------------
 // Şimdilik tarayıcıda (localStorage) saklanır. İleride çok kullanıcılı bir
@@ -40,6 +41,7 @@ export const emptyData = (): AppData => ({
   topicStatus: {},
   subjectStickers: {},
   customTopics: {},
+  customSubjects: [],
 });
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -62,6 +64,9 @@ interface Store {
   setTopicStatus(key: string, topic: string, status: TopicStatus): void;
   setStickers(key: string, stickers: string[]): void;
   addCustomTopic(key: string, topic: string): void;
+  removeCustomTopic(key: string, topic: string): void;
+  addCustomSubject(s: Omit<CustomSubject, 'id'>, topics: string[]): CustomSubject;
+  removeCustomSubject(id: string): void;
   replaceAll(d: AppData): void;
 }
 
@@ -106,6 +111,20 @@ export function StoreProvider({ children, adapter = localAdapter }: { children: 
       setStickers: (key, stickers) => setData((d) => ({ ...d, subjectStickers: { ...d.subjectStickers, [key]: stickers } })),
       addCustomTopic: (key, topic) =>
         setData((d) => ({ ...d, customTopics: { ...d.customTopics, [key]: [...(d.customTopics[key] ?? []), topic] } })),
+      removeCustomTopic: (key, topic) =>
+        setData((d) => ({ ...d, customTopics: { ...d.customTopics, [key]: (d.customTopics[key] ?? []).filter((x) => x !== topic) } })),
+      addCustomSubject(cs, topics) {
+        const subject: CustomSubject = { ...cs, id: 'x_' + uid() };
+        const key = subjectKey(cs.childId, cs.grade, subject.id);
+        setData((d) => ({
+          ...d,
+          customSubjects: [...d.customSubjects, subject],
+          customTopics: topics.length ? { ...d.customTopics, [key]: topics } : d.customTopics,
+        }));
+        return subject;
+      },
+      removeCustomSubject: (id) =>
+        setData((d) => ({ ...d, customSubjects: d.customSubjects.filter((x) => x.id !== id) })),
       replaceAll: (d) => setData({ ...emptyData(), ...d }),
     };
   }, [data]);
@@ -122,4 +141,17 @@ export function useStore() {
 export function useChild(childId: string | undefined) {
   const { data } = useStore();
   return data.children.find((c) => c.id === childId);
+}
+
+// ---- Ders yardımcıları: MEB dersleri + çocuğa eklenen dersler -----------------
+export function childSubjects(data: AppData, childId: string, grade: Grade): Subject[] {
+  return [...subjectsFor(grade), ...data.customSubjects.filter((s) => s.childId === childId && s.grade === grade)];
+}
+
+export function subjectOf(data: AppData, id: string): Subject | undefined {
+  return SUBJECTS[id] ?? data.customSubjects.find((s) => s.id === id);
+}
+
+export function topicsOf(data: AppData, childId: string, grade: Grade, subjectId: string): string[] {
+  return [...baseTopics(grade, subjectId), ...(data.customTopics[subjectKey(childId, grade, subjectId)] ?? [])];
 }

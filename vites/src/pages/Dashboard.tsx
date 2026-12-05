@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useStore, subjectKey } from '../store';
+import { useStore, subjectKey, childSubjects, subjectOf } from '../store';
 import { useChildCtx } from '../components/Layout';
 import { Bars, Empty, Modal, Progress, Stat } from '../components/ui';
 import { LogForm } from '../components/LogForm';
-import { SUBJECTS, subjectsFor, stageOf } from '../data/curriculum';
+import { stageOf } from '../data/curriculum';
 import { GEARS } from '../data/emojis';
 import { addDays, dayName, fmtMin, fmtShort, gearFor, minutesBetween, streak, today } from '../utils';
 
@@ -75,9 +75,9 @@ export function Dashboard() {
             <ul className="list">
               {recent.map((l) => (
                 <li key={l.id}>
-                  <span className="list-emoji">{SUBJECTS[l.subjectId]?.emoji}</span>
+                  <span className="list-emoji">{subjectOf(data, l.subjectId)?.emoji}</span>
                   <div className="grow">
-                    <b>{SUBJECTS[l.subjectId]?.name}</b> {l.topic && <span className="muted">· {l.topic}</span>}
+                    <b>{subjectOf(data, l.subjectId)?.name}</b> {l.topic && <span className="muted">· {l.topic}</span>}
                     <div className="muted small">{fmtShort(l.date)} · {l.minutes} dk {l.mood} {l.stickers.join('')}</div>
                   </div>
                 </li>
@@ -90,7 +90,7 @@ export function Dashboard() {
       <div className="card">
         <div className="card-head"><h3>{child.grade}. sınıf derslerim</h3><Link to="dersler" className="link-btn">Tüm sınıflar →</Link></div>
         <div className="subject-grid">
-          {subjectsFor(child.grade).map((sub) => {
+          {childSubjects(data, child.id, child.grade).map((sub) => {
             const stickers = data.subjectStickers[subjectKey(child.id, child.grade, sub.id)] ?? [];
             return (
               <Link key={sub.id} to={`ders/${child.grade}/${sub.id}`} className="subject-tile" style={{ ['--c' as string]: sub.color }}>

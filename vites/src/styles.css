@@ -376,3 +376,19 @@ th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color:
 .warn { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #fef2f2; color: #7f1d1d; border: 1px solid #fecaca; }
 details.paste { margin-top: 12px; }
 details.paste summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+
+/* Ders arama ve ekleme */
+.search { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); font-size: 1.1rem; }
+.search input { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 10px 4px !important; }
+.hits .hit { display: flex; align-items: center; gap: 12px; width: 100%; color: var(--text); text-decoration: none; }
+.kind-badge { align-self: flex-start; font-size: .72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
+.add-tile { border-style: dashed; background: transparent; cursor: pointer; font: inherit; text-align: left; align-items: flex-start; justify-content: center; }
+.tabs.wrap { flex-wrap: wrap; }
+.catalog { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow: auto; padding-right: 4px; }
+.catalog-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); border-left: 5px solid var(--c); }
+.catalog-emoji { font-size: 1.7rem; }
+.color-dot { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; box-shadow: var(--shadow); }
+.color-dot.on { border-color: var(--text); }
+.topic { display: flex; align-items: center; gap: 4px; }
+.topic .topic-btn { flex: 1; }
+.topic-del { font-size: .85rem; }

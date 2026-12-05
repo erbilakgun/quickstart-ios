@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { useStore } from '../store';
+import { useStore, subjectOf } from '../store';
 import { useChildCtx } from '../components/Layout';
 import { Empty, Modal, ConfirmButton } from '../components/ui';
 import { LogForm } from '../components/LogForm';
-import { SUBJECTS } from '../data/curriculum';
 import { addDays, fmtDate, fmtMin, toISO, today } from '../utils';
 
 export function Journal() {
@@ -46,7 +45,7 @@ export function Journal() {
       <div className="chips">
         <button className={'chip' + (!filter ? ' on' : '')} onClick={() => setFilter('')}>Tümü</button>
         {usedSubjects.map((s) => (
-          <button key={s} className={'chip' + (filter === s ? ' on' : '')} onClick={() => setFilter(s)}>{SUBJECTS[s]?.emoji} {SUBJECTS[s]?.name}</button>
+          <button key={s} className={'chip' + (filter === s ? ' on' : '')} onClick={() => setFilter(s)}>{subjectOf(data, s)?.emoji} {subjectOf(data, s)?.name}</button>
         ))}
       </div>
 
@@ -62,7 +61,7 @@ export function Journal() {
               <span className="muted">{fmtMin(items.reduce((s, l) => s + l.minutes, 0))}</span>
             </div>
             {items.map((l) => {
-              const sub = SUBJECTS[l.subjectId];
+              const sub = subjectOf(data, l.subjectId);
               return (
                 <div key={l.id} className="card log" style={{ ['--c' as string]: sub?.color }}>
                   <div className="log-emoji">{sub?.emoji}</div>

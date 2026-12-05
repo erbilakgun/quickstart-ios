@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { useStore } from '../store';
+import { useStore, childSubjects } from '../store';
 import { useChildCtx } from '../components/Layout';
 import { Empty, Modal, ConfirmButton } from '../components/ui';
-import { SUBJECTS, subjectsFor } from '../data/curriculum';
 import type { Grade } from '../types';
 import { today } from '../utils';
 
@@ -16,7 +15,7 @@ export function Grades() {
   const [grade, setGrade] = useState<Grade>(child.grade);
   const [open, setOpen] = useState(false);
   const mine = data.grades.filter((g) => g.childId === child.id && g.grade === grade);
-  const subjects = subjectsFor(grade);
+  const subjects = childSubjects(data, child.id, grade);
   const avg = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null);
 
   return (
@@ -81,8 +80,8 @@ export function Grades() {
 
 function GradeForm({ grade, onDone }: { grade: Grade; onDone: () => void }) {
   const { child } = useChildCtx();
-  const { addGrade } = useStore();
-  const subjects = subjectsFor(grade);
+  const { data, addGrade } = useStore();
+  const subjects = childSubjects(data, child.id, grade);
   const [subjectId, setSubjectId] = useState(subjects[0].id);
   const [term, setTerm] = useState<1 | 2>(new Date().getMonth() >= 1 && new Date().getMonth() < 8 ? 2 : 1);
   const [kind, setKind] = useState(KINDS[0]);
@@ -91,7 +90,7 @@ function GradeForm({ grade, onDone }: { grade: Grade; onDone: () => void }) {
     <form className="form" onSubmit={(e) => { e.preventDefault(); addGrade({ childId: child.id, grade, term, subjectId, kind, score, date: today() }); onDone(); }}>
       <label>Ders
         <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)}>
-          {subjects.map((s) => <option key={s.id} value={s.id}>{SUBJECTS[s.id].emoji} {s.name}</option>)}
+          {subjects.map((s) => <option key={s.id} value={s.id}>{s.emoji} {s.name}</option>)}
         </select>
       </label>
       <div className="row">

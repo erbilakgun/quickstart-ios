@@ -83,6 +83,16 @@ export interface InterestEval {
   note: string;
 }
 
+export interface CustomSubject {
+  id: string;
+  childId: string;
+  grade: Grade;
+  name: string;
+  emoji: string;
+  color: string;
+  kind: 'seçmeli' | 'etkinlik' | 'özel';
+}
+
 export interface AppData {
   version: 1;
   children: Child[];
@@ -95,4 +105,5 @@ export interface AppData {
   topicStatus: Record<string, Record<string, TopicStatus>>;
   subjectStickers: Record<string, string[]>;
   customTopics: Record<string, string[]>;
+  customSubjects: CustomSubject[];
 }
