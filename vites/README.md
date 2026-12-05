@@ -1,8 +1,12 @@
-# ⚙️ Vites — Eğitim Yolculuğu
+# 🏎️ Turbo — Eğitim Pisti
 
-> "Eğitimde vites yükselt!" — İlkokuldan liseye bir çocuğun tüm eğitim hayatını
+> "Eğitim pistinde tam gaz!" — İlkokuldan liseye bir çocuğun tüm eğitim hayatını
 > takip eden, çocuğun ilgi alanına göre kişiselleştirilebilen ders çalışma ve
 > gelişim takip sistemi. İlk sürücü: **Ali Kerem Akgün** 🏎️
+
+![Giriş](docs/0-giris.png)
+
+Giriş sayfasındaki süper araba bu proje için çizildi (SVG, belirli bir markaya ait değil); rengi seçilebilir. Aile Paneli → **Giriş sayfası görseli** ile kendi araba fotoğrafınızı arka plan yapabilirsiniz.
 
 ![Garaj](docs/2-dashboard.png)
 
@@ -26,7 +30,7 @@ Ekran görüntüleri: [ders sayfası](docs/3-subject.png) · [denemeler](docs/4-
 
 ## Yerel web sayfası olarak kullanma (kurulum gerektirmez)
 
-**`Vites.html`** dosyasını bilgisayarınıza indirip çift tıklayın; tarayıcıda (Chrome, Edge, Safari, Firefox) açılır. Sunucu, internet veya kurulum gerekmez.
+**`Turbo.html`** dosyasını bilgisayarınıza indirip çift tıklayın; tarayıcıda (Chrome, Edge, Safari, Firefox) açılır. Sunucu, internet veya kurulum gerekmez.
 
 - Veriler o bilgisayarın o tarayıcısında saklanır. Dosyayı hep **aynı klasörden ve aynı tarayıcıyla** açın; dosyanın yerini değiştirirseniz tarayıcı onu farklı bir site sayabilir ve kayıtlar görünmeyebilir.
 - Düzenli olarak **Ayarlar → Yedeği indir** ile yedek alın. Başka bilgisayara geçerken orada **Yedekten yükle** kullanın.

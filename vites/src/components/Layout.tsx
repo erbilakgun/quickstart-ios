@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import type { Child } from '../types';
 import { NavLink, Outlet, useParams, Navigate, Link } from 'react-router-dom';
 import { useChild } from '../store';
+import { Brand } from '../pages/Home';
 import { themeOf, type Theme } from '../data/themes';
 
 export function themeStyle(t: Theme): CSSProperties {
@@ -41,10 +42,7 @@ export function ChildLayout() {
         <span>{theme.emoji}</span><span>🏁</span><span>{child.avatar}</span>
       </div>
       <aside className="sidebar">
-        <Link to="/" className="brand">
-          <span className="brand-logo">⚙️</span>
-          <span>Vites</span>
-        </Link>
+        <Link to="/" className="brand-link"><Brand /></Link>
         <div className="me">
           <div className="me-avatar">{child.avatar}</div>
           <div>
@@ -63,7 +61,7 @@ export function ChildLayout() {
         <Link to="/aile" className="nav-item parent-link">👨‍👩‍👦 <span>Aile Paneli</span></Link>
       </aside>
       <header className="mobile-top">
-        <Link to="/" className="brand"><span className="brand-logo">⚙️</span><span>Vites</span></Link>
+        <Link to="/" className="brand-link"><Brand /></Link>
         <div className="mobile-actions">
           <Link to="/aile" className="icon-btn" aria-label="Aile Paneli">👨‍👩‍👦</Link>
           <NavLink to="ayarlar" className="icon-btn" aria-label="Ayarlar">⚙️</NavLink>

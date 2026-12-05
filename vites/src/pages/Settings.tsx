@@ -29,7 +29,7 @@ export function Settings() {
       const blob = new Blob([json()], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `vites-yedek-${today()}.json`;
+      a.download = `turbo-yedek-${today()}.json`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     } catch {

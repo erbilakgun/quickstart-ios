@@ -1,6 +1,6 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter, Route, Routes, Navigate } from 'react-router-dom';
+import { HashRouter, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { StoreProvider } from './store';
 import { ChildLayout } from './components/Layout';
 import { Home, NewChild } from './pages/Home';
@@ -14,10 +14,19 @@ import { Settings } from './pages/Settings';
 import { Parent } from './pages/Parent';
 import './styles.css';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <StoreProvider>
       <HashRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/yeni" element={<NewChild />} />

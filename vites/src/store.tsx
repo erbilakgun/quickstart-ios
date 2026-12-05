@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { SUBJECTS, baseTopics, subjectsFor, type Subject } from './data/curriculum';
-import type { AppData, Child, CustomSubject, DevNote, Exam, Grade, InterestEval, SchoolGrade, StudyLog, TopicStatus } from './types';
+import type { AppData, AppSettings, Child, CustomSubject, DevNote, Exam, Grade, InterestEval, SchoolGrade, StudyLog, TopicStatus } from './types';
 
 // ---- Depolama katmanı -------------------------------------------------------
 // Şimdilik tarayıcıda (localStorage) saklanır. İleride çok kullanıcılı bir
@@ -42,6 +42,7 @@ export const emptyData = (): AppData => ({
   subjectStickers: {},
   customTopics: {},
   customSubjects: [],
+  settings: { carColor: '#b8c0cc' },
 });
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -68,6 +69,7 @@ interface Store {
   addCustomSubject(s: Omit<CustomSubject, 'id'>, topics: string[]): CustomSubject;
   removeCustomSubject(id: string): void;
   replaceAll(d: AppData): void;
+  setSettings(patch: Partial<AppSettings>): void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -125,6 +127,7 @@ export function StoreProvider({ children, adapter = localAdapter }: { children: 
       },
       removeCustomSubject: (id) =>
         setData((d) => ({ ...d, customSubjects: d.customSubjects.filter((x) => x.id !== id) })),
+      setSettings: (patch) => setData((d) => ({ ...d, settings: { ...d.settings, ...patch } })),
       replaceAll: (d) => setData({ ...emptyData(), ...d }),
     };
   }, [data]);

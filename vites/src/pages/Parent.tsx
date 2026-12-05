@@ -3,6 +3,7 @@ import { useStore, subjectKey, childSubjects, subjectOf, topicsOf } from '../sto
 import { themeOf, THEMES } from '../data/themes';
 import { themeStyle } from '../components/Layout';
 import { Bars, Empty, Progress } from '../components/ui';
+import { HeroPhotoCard } from '../components/HeroPhotoCard';
 import { templateOf } from '../data/curriculum';
 import { addDays, dayName, fmtDate, fmtMin, gearFor, minutesBetween, streak, today, totalNet } from '../utils';
 
@@ -22,6 +23,7 @@ export function Parent() {
           </div>
           <Link to="/yeni" className="btn primary">+ Çocuk ekle</Link>
         </div>
+        <HeroPhotoCard />
         {data.children.length === 0 && <Empty emoji="🚗" text="Henüz profil yok." />}
         {data.children.map((c) => {
           const th = themeOf(c.themeId);

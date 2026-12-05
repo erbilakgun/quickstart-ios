@@ -1,4 +1,4 @@
-// Vites veri modeli. Tüm kayıtlar childId ile bir çocuğa bağlıdır; böylece
+// Turbo veri modeli. Tüm kayıtlar childId ile bir çocuğa bağlıdır; böylece
 // sistem tek bir aileden çok aileli / çok çocuklu bir platforma büyüyebilir.
 
 export type Grade = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
@@ -106,4 +106,11 @@ export interface AppData {
   subjectStickers: Record<string, string[]>;
   customTopics: Record<string, string[]>;
   customSubjects: CustomSubject[];
+  settings: AppSettings;
+}
+
+export interface AppSettings {
+  appName?: string;
+  carColor: string;
+  heroPhoto?: string; // ebeveynin yüklediği giriş görseli (data URL)
 }
