@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../store';
 import { useChildCtx } from '../components/Layout';
-import { Empty, Modal } from '../components/ui';
+import { Empty, Modal, ConfirmButton } from '../components/ui';
 import { SUBJECTS, subjectsFor } from '../data/curriculum';
 import type { Grade } from '../types';
 import { today } from '../utils';
@@ -53,9 +53,9 @@ export function Grades() {
                         <td>
                           <div className="chips">
                             {tg.filter((g) => g.subjectId === s.id).map((g) => (
-                              <span key={g.id} className={'chip score ' + scoreClass(g.score)} title="Silmek için tıkla" onClick={() => confirm('Bu not silinsin mi?') && removeItem('grades', g.id)}>
+                              <ConfirmButton key={g.id} className={'chip score ' + scoreClass(g.score)} title="Silmek için iki kez tıkla" ask={<>Silinsin mi? ✓</>} onConfirm={() => removeItem('grades', g.id)}>
                                 {g.kind}: <b>{g.score}</b>
-                              </span>
+                              </ConfirmButton>
                             ))}
                           </div>
                         </td>

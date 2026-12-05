@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../store';
 import { useChildCtx } from '../components/Layout';
-import { Empty, LineChart, Modal } from '../components/ui';
+import { Empty, LineChart, Modal, ConfirmButton } from '../components/ui';
 import { EXAM_TEMPLATES, defaultExamType, templateOf } from '../data/curriculum';
 import type { ExamResult, ExamType } from '../types';
 import { fmtDate, fmtShort, net, today, totalNet } from '../utils';
@@ -83,7 +83,7 @@ export function Exams() {
                         return <td key={s.label}>{r ? <><b>{Math.round(net(r, tpl.wrongPenalty) * 100) / 100}</b><div className="muted small">{r.correct}D {r.wrong}Y {r.blank}B</div></> : '—'}</td>;
                       })}
                       <td><b>{totalNet(e.results, tpl.wrongPenalty)}</b></td>
-                      <td><button className="icon-btn small" onClick={() => confirm('Silinsin mi?') && removeItem('exams', e.id)}>🗑️</button></td>
+                      <td><ConfirmButton onConfirm={() => removeItem('exams', e.id)} title="Sil">🗑️</ConfirmButton></td>
                     </tr>
                   ))}
                 </tbody>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useStore, subjectKey } from '../store';
 import { useChildCtx } from '../components/Layout';
-import { EmojiPicker, Empty, Modal, Progress } from '../components/ui';
+import { EmojiPicker, Empty, Modal, Progress, ConfirmButton } from '../components/ui';
 import { LogForm } from '../components/LogForm';
 import { STAGES, SUBJECTS, baseTopics, subjectsFor } from '../data/curriculum';
 import type { Grade, TopicStatus } from '../types';
@@ -150,7 +150,7 @@ export function SubjectDetail() {
                     <div className="note-head">
                       <b>{fmtDate(l.date)}</b>
                       <span className="muted small">{l.minutes} dk {l.mood}</span>
-                      <button className="icon-btn small" onClick={() => confirm('Silinsin mi?') && removeItem('logs', l.id)} aria-label="Sil">🗑️</button>
+                      <ConfirmButton onConfirm={() => removeItem('logs', l.id)} title="Sil">🗑️</ConfirmButton>
                     </div>
                     {l.topic && <div className="tag">{l.topic}</div>}
                     {l.note && <p>{l.note}</p>}

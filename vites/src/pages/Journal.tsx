@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../store';
 import { useChildCtx } from '../components/Layout';
-import { Empty, Modal } from '../components/ui';
+import { Empty, Modal, ConfirmButton } from '../components/ui';
 import { LogForm } from '../components/LogForm';
 import { SUBJECTS } from '../data/curriculum';
 import { addDays, fmtDate, fmtMin, toISO, today } from '../utils';
@@ -70,7 +70,7 @@ export function Journal() {
                     <div className="note-head">
                       <b>{sub?.name}</b>
                       <span className="muted small">{l.grade}. sınıf · {l.minutes} dk · {l.mood}</span>
-                      <button className="icon-btn small" onClick={() => confirm('Silinsin mi?') && removeItem('logs', l.id)} aria-label="Sil">🗑️</button>
+                      <ConfirmButton onConfirm={() => removeItem('logs', l.id)} title="Sil">🗑️</ConfirmButton>
                     </div>
                     {l.topic && <div className="tag">{l.topic}</div>}
                     {l.note && <p className="pre">{l.note}</p>}

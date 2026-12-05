@@ -370,3 +370,9 @@ th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color:
   .mobile-actions .icon-btn { font-size: 1.25rem; text-decoration: none; }
   .me-avatar.small { width: 38px; height: 38px; font-size: 22px; border-radius: 12px; text-decoration: none; }
 }
+
+.armed { background: #ef4444 !important; color: #fff !important; opacity: 1 !important; border-color: #ef4444 !important; font-weight: 800; }
+.toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 60; padding: 12px 20px; border-radius: 14px; background: var(--text); color: var(--surface); font-weight: 800; box-shadow: var(--shadow); animation: pop .2s ease-out; }
+.warn { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #fef2f2; color: #7f1d1d; border: 1px solid #fecaca; }
+details.paste { margin-top: 12px; }
+details.paste summary { cursor: pointer; font-weight: 700; color: var(--muted); }

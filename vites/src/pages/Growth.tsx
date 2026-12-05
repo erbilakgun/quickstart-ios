@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../store';
 import { useChildCtx } from '../components/Layout';
-import { Empty, Modal } from '../components/ui';
+import { Empty, Modal, ConfirmButton } from '../components/ui';
 import { INTEREST_AREAS } from '../data/emojis';
 import type { DevCategory } from '../types';
 import { fmtDate, today } from '../utils';
@@ -61,7 +61,7 @@ export function Growth() {
                 <li key={e.id}>
                   <span className="list-emoji">{e.emoji}</span>
                   <div className="grow"><b>{e.area}</b> <span className="muted">· {e.level}/5</span><div className="muted small">{fmtDate(e.date)}</div></div>
-                  <button className="icon-btn small" onClick={() => confirm('Silinsin mi?') && removeItem('interests', e.id)}>🗑️</button>
+                  <ConfirmButton onConfirm={() => removeItem('interests', e.id)} title="Sil">🗑️</ConfirmButton>
                 </li>
               ))}
             </ul>
@@ -88,7 +88,7 @@ export function Growth() {
                   <div className="note-head">
                     <b>{c.label}</b>
                     <span className="muted small">{fmtDate(n.date)} · {n.author}</span>
-                    <button className="icon-btn small" onClick={() => confirm('Silinsin mi?') && removeItem('devNotes', n.id)}>🗑️</button>
+                    <ConfirmButton onConfirm={() => removeItem('devNotes', n.id)} title="Sil">🗑️</ConfirmButton>
                   </div>
                   <p className="pre">{n.text}</p>
                 </div>

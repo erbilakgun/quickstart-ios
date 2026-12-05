@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { STICKER_PACKS } from '../data/emojis';
 
 export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -112,5 +112,26 @@ export function Progress({ value, color }: { value: number; color?: string }) {
     <div className="progress">
       <div className="progress-fill" style={{ width: `${Math.min(100, Math.max(0, value))}%`, background: color }} />
     </div>
+  );
+}
+
+// Tarayıcı onay pencereleri (confirm) bazı ortamlarda engellendiği için
+// iki adımlı onay: ilk tıklama "Emin misin?" gösterir, ikinci tıklama uygular.
+export function ConfirmButton({ onConfirm, children, ask = 'Sil?', className = 'icon-btn small', title }: { onConfirm: () => void; children: ReactNode; ask?: ReactNode; className?: string; title?: string }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 3500);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <button
+      type="button"
+      title={title}
+      className={className + (armed ? ' armed' : '')}
+      onClick={() => (armed ? (setArmed(false), onConfirm()) : setArmed(true))}
+    >
+      {armed ? ask : children}
+    </button>
   );
 }

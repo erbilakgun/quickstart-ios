@@ -21,7 +21,11 @@ export const localAdapter: StorageAdapter = {
     }
   },
   save(data) {
-    localStorage.setItem(KEY, JSON.stringify(data));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch {
+      /* depolama kapalıysa veriler yalnızca bu oturumda kalır */
+    }
   },
 };
 
