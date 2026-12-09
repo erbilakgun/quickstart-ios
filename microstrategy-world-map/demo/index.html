@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>WorldMapSVG - MicroStrategy eklenti onizleme</title>
+<link rel="stylesheet" href="../plugin/WorldMapSVG/style/Global.css">
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f9; color: #26313d; }
+  header { padding: 10px 16px; background: #1b2733; color: #fff; font-size: 14px; }
+  header b { font-size: 16px; }
+  main { display: flex; gap: 12px; padding: 12px; height: calc(100vh - 66px); box-sizing: border-box; }
+  aside { width: 300px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+  textarea { flex: 1; font-family: monospace; font-size: 11px; border: 1px solid #c8d1db; border-radius: 6px; padding: 6px; }
+  button.run { padding: 8px; background: #2E86DE; color: #fff; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; }
+  #vis { flex: 1; background: #fff; border: 1px solid #dfe5ec; border-radius: 8px; overflow: hidden; }
+  #log { min-height: 18px; color: #5f6b7a; }
+  select { padding: 4px; }
+</style>
+</head>
+<body>
+<header><b>WorldMapSVG</b> &nbsp;MicroStrategy eklentisinin tarayici onizlemesi (mstrmojo taklidi ile calisir)</header>
+<main>
+  <aside>
+    <label>Ornek veri:
+      <select id="preset">
+        <option value="routes">Hatlar: Kalkis, Varis, Yolcu, Doluluk %</option>
+        <option value="points">Noktalar: Kod, Gelir, Buyume %</option>
+      </select>
+    </label>
+    <div>CSV (ilk satir baslik). Kolonlar: <code>Kalkis,Varis,Boyut,Renk</code> ya da <code>Kod,Boyut,Renk</code></div>
+    <textarea id="csv"></textarea>
+    <button class="run" id="run">Haritayi ciz</button>
+    <div id="log"></div>
+  </aside>
+  <div id="vis"></div>
+</main>
+
+<script>
+/* ---- minimal mstrmojo mock, only what the plugin uses ---- */
+window.mstrmojo = {
+  plugins: {}, requiresCls: function () {},
+  declare: function (Base, mixins, proto) {
+    function C(cfg) { for (var k in cfg) { this[k] = cfg[k]; } }
+    C.prototype = Object.create(Base.prototype);
+    for (var k in proto) { C.prototype[k] = proto[k]; }
+    return C;
+  },
+  CustomVisBase: function () {},
+  models: { template: { DataInterface: { ENUM_RAW_DATA_FORMAT: { ROWS_ADV: 'ROWS_ADV' } } } },
+  vi: { models: { editors: { CustomVisEditorModel: function () {} } } }
+};
+mstrmojo.CustomVisBase.prototype = {
+  setDefaultPropertyValues: function (d) { this._props = Object.assign({}, d, this._props || {}); },
+  getProperty: function (n) { return (this._props || {})[n]; },
+  applySelection: function (s) { document.getElementById('log').textContent = 'applySelection: ' + JSON.stringify(s); }
+};
+</script>
+<script src="../plugin/WorldMapSVG/javascript/mojo/js/source/WorldMapSVG.js"></script>
+<script>
+var PRESETS = {
+  routes: 'Kalkis,Varis,Yolcu,Doluluk %\n' + [
+    ['IST','LHR',182000,86],['IST','CDG',151000,84],['IST','FRA',166000,88],['IST','AMS',98000,82],['IST','JFK',121000,91],
+    ['IST','ORD',64000,79],['IST','LAX',52000,77],['IST','IAD',47000,80],['IST','DXB',132000,89],['IST','DOH',71000,83],
+    ['IST','HND',58000,85],['IST','ICN',61000,87],['IST','PEK',44000,74],['IST','SIN',53000,81],['IST','BKK',69000,86],
+    ['IST','DEL',76000,90],['IST','CAI',88000,78],['IST','JNB',39000,72],['IST','LOS',35000,70],['IST','GRU',33000,76],
+    ['IST','EZE',21000,69],['IST','SVO',94000,88],['IST','TBS',41000,75],['IST','BAK',46000,79],['IST','TLV',57000,80],
+    ['IST','MAD',73000,83],['IST','FCO',86000,85],['IST','ATH',79000,82],['IST','VIE',62000,81],['IST','YYZ',49000,84],
+    ['IST','MEX',22000,71],['IST','SYD',26000,73],['ESB','IST',143000,92],['ADB','IST',121000,90],['AYT','IST',112000,87],
+    ['SAW','LON',58000,83],['SAW','BER',47000,80],['SAW','TLV',38000,77]
+  ].map(function (r) { return r.join(','); }).join('\n'),
+  points: 'Kod,Gelir,Buyume %\n' + [
+    ['IST',920,12],['NYC',610,8],['LON',700,5],['PAR',430,3],['TYO',380,-2],['DXB',350,15],['SIN',260,9],['FRA',300,4],
+    ['SAO',150,-4],['JNB',90,6],['SYD',120,2],['YTO',170,7],['MOW',210,-6],['BJS',240,1],['BOM',200,18],['CAI',110,11],
+    ['XYZ',50,0]
+  ].map(function (r) { return r.join(','); }).join('\n')
+};
+
+function parseCsv(txt) {
+  var lines = txt.trim().split(/\r?\n/).filter(Boolean);
+  var head = lines.shift().split(',').map(function (s) { return s.trim(); });
+  return { head: head, rows: lines.map(function (l) { return l.split(',').map(function (s) { return s.trim(); }); }) };
+}
+
+/* Fake DataInterface + zonesModel, shaped like MicroStrategy's ROWS_ADV output */
+function makeVis(csv) {
+  var d = parseCsv(csv);
+  var nAttr = 0;
+  while (nAttr < d.head.length && d.rows.every(function (r) { return isNaN(parseFloat(r[nAttr])); })) { nAttr++; }
+  var attrs = d.head.slice(0, nAttr), mets = d.head.slice(nAttr);
+  var zones = { Origin: [{ n: attrs[0] }], Destination: attrs[1] ? [{ n: attrs[1] }] : [], Size: mets[0] ? [{ n: mets[0] }] : [],
+                Color: mets[1] ? [{ n: mets[1] }] : [], Latitude: [], Longitude: [], Tooltip: mets.slice(2).map(function (m) { return { n: m }; }) };
+  var rows = d.rows.map(function (r) {
+    return {
+      headers: r.slice(0, nAttr).map(function (v, i) { return { name: v, attributeSelector: { attr: attrs[i], element: v } }; }),
+      values: r.slice(nAttr).map(function (v) { var n = parseFloat(v); return { rv: n, v: n.toLocaleString('tr-TR') }; })
+    };
+  });
+  return new mstrmojo.plugins.WorldMapSVG.WorldMapSVG({
+    domNode: document.getElementById('vis'),
+    zonesModel: { getDropZoneObjectsByName: function (z) { return zones[z] || []; } },
+    dataInterface: {
+      getRawData: function () { return rows; },
+      getRowTitles: function () { return { size: function () { return attrs.length; }, getTitle: function (i) { return { getName: function () { return attrs[i]; } }; } }; },
+      getColHeaders: function () { return { size: function () { return mets.length; }, getHeader: function (i) { return { getName: function () { return mets[i]; } }; } }; }
+    }
+  });
+}
+
+var csvEl = document.getElementById('csv'), presetEl = document.getElementById('preset');
+function run() { document.getElementById('log').textContent = ''; makeVis(csvEl.value).plot(); }
+presetEl.onchange = function () { csvEl.value = PRESETS[presetEl.value]; run(); };
+document.getElementById('run').onclick = run;
+csvEl.value = PRESETS.routes;
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<visualizations>
+    <visualization-list name="AjaxVisualizationsDHTML">
+        <visualization desc="World Map SVG" is-mojo="true" name="WorldMapSVG" scope="19" style-name="WorldMapSVGStyle" widget-type="WorldMapSVG"/>
+    </visualization-list>
+    <visualization-list name="AjaxVisualizationsAndroid">
+        <visualization desc="World Map SVG" is-mojo="true" name="WorldMapSVG" scope="19" style-name="WorldMapSVGStyle" widget-type="WorldMapSVG"/>
+    </visualization-list>
+    <visualization-list name="AjaxVisualizationsiPad">
+        <visualization desc="World Map SVG" is-mojo="true" name="WorldMapSVG" scope="19" style-name="WorldMapSVGStyle" widget-type="WorldMapSVG"/>
+    </visualization-list>
+    <visualization-list name="AjaxVisualizationsiPhone">
+        <visualization desc="World Map SVG" is-mojo="true" name="WorldMapSVG" scope="19" style-name="WorldMapSVGStyle" widget-type="WorldMapSVG"/>
+    </visualization-list>
+    <visualization-list name="VisualizationsDossier">
+        <visualization desc="World Map SVG" is-mojo="true" name="WorldMapSVG" scope="19" style-name="WorldMapSVGStyle" widget-type="WorldMapSVG"/>
+    </visualization-list>
+</visualizations>

@@ -1,0 +1,30 @@
+.wmsvg-root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Open Sans", Arial, sans-serif; font-size: 12px; color: #26313d; user-select: none; background: #fff; }
+.wmsvg-svg { display: block; width: 100%; height: 100%; cursor: grab; }
+.wmsvg-dragging .wmsvg-svg { cursor: grabbing; }
+.wmsvg-node { cursor: pointer; transition: opacity .15s; }
+.wmsvg-node:hover { stroke: #1b2733; stroke-width: 2; }
+.wmsvg-node.wmsvg-hit { stroke: #1b2733; stroke-width: 2; }
+.wmsvg-route { cursor: pointer; }
+.wmsvg-route:hover { stroke-opacity: 1 !important; }
+.wmsvg-label { font-size: 10px; font-weight: 600; fill: #1b2733; paint-order: stroke; stroke: #fff; stroke-width: 2.5px; stroke-linejoin: round; pointer-events: none; }
+.wmsvg-toolbar { position: absolute; top: 8px; left: 8px; display: flex; align-items: center; gap: 8px; z-index: 2; }
+.wmsvg-search { display: flex; align-items: center; background: #fff; border: 1px solid #c8d1db; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); overflow: hidden; }
+.wmsvg-search input { border: 0; outline: 0; padding: 6px 8px; width: 210px; font-size: 12px; background: transparent; }
+.wmsvg-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border: 0; background: #fff; color: #26313d; font-size: 13px; cursor: pointer; box-sizing: border-box; }
+.wmsvg-btn:hover { background: #eef3f8; }
+.wmsvg-mode { border-left: 1px solid #e1e7ee; font-size: 11px; font-weight: 600; color: #2E86DE; }
+.wmsvg-count { background: rgba(255,255,255,.85); border-radius: 10px; padding: 2px 8px; font-size: 11px; color: #5f6b7a; }
+.wmsvg-zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; border: 1px solid #c8d1db; border-radius: 6px; overflow: hidden; background: #fff; z-index: 2; }
+.wmsvg-zoom .wmsvg-btn + .wmsvg-btn { border-top: 1px solid #e1e7ee; }
+.wmsvg-legend { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.9); border: 1px solid #e1e7ee; border-radius: 6px; padding: 6px 8px; z-index: 2; pointer-events: none; }
+.wmsvg-legend text { font-size: 10px; fill: #5f6b7a; }
+.wmsvg-lg-title { font-size: 11px; font-weight: 600; margin: 2px 0; }
+.wmsvg-grad { width: 120px; height: 8px; border-radius: 4px; }
+.wmsvg-grad-lbl { display: flex; justify-content: space-between; font-size: 10px; color: #5f6b7a; width: 120px; }
+.wmsvg-warn { position: absolute; right: 44px; top: 8px; max-width: 45%; background: #fff4e5; color: #8a4b00; border: 1px solid #ffd59e; border-radius: 6px; padding: 4px 8px; font-size: 11px; z-index: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wmsvg-tip { position: absolute; display: none; pointer-events: none; background: #1b2733; color: #fff; border-radius: 6px; padding: 8px 10px; min-width: 150px; max-width: 280px; box-shadow: 0 4px 12px rgba(0,0,0,.25); z-index: 5; }
+.wmsvg-th { font-weight: 700; font-size: 14px; }
+.wmsvg-tn { margin: 2px 0 6px; line-height: 1.3; }
+.wmsvg-sub { color: #aab7c4; }
+.wmsvg-tl { display: flex; justify-content: space-between; gap: 12px; line-height: 1.5; }
+.wmsvg-tl span { color: #aab7c4; }
